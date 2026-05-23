@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Local Telemetry & Backup recovery directories
+.sentinel/backups/*
+.sentinel/snapshots/*
+
+# Config credentials
+.env
+.env.test
+
+# logs
+*.log
+npm-debug.log*
+
+# OS Files
+.DS_Store
+Thumbs.db
