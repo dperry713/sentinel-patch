@@ -46,5 +46,45 @@
     "status": "rolled_back",
     "branch": "security/auto-fix/tx-4443230c",
     "parentBranch": "master"
+  },
+  {
+    "id": "tx-559672e6",
+    "timestamp": "2026-05-23T11:11:28.496Z",
+    "files": [
+      "main.go"
+    ],
+    "findingIds": [
+      "go-926b033c"
+    ],
+    "type": "git",
+    "status": "committed",
+    "branch": "security/auto-fix/tx-559672e6",
+    "parentBranch": "main",
+    "prPayload": {
+      "title": "[Security Patch] Auto remediation for sql-injection",
+      "body": "SentinelPatch has automatically resolved vulnerabilities in files: \n- `main.go`\n\nAll unit tests passed successfully before commit.",
+      "head": "security/auto-fix/tx-559672e6",
+      "base": "main"
+    }
+  },
+  {
+    "id": "tx-3f426366",
+    "timestamp": "2026-05-23T11:11:38.443Z",
+    "files": [
+      "main.go"
+    ],
+    "findingIds": [
+      "go-bc403df6"
+    ],
+    "type": "git",
+    "status": "committed",
+    "branch": "security/auto-fix/tx-3f426366",
+    "parentBranch": "main",
+    "prPayload": {
+      "title": "[Security Patch] Auto remediation for path-traversal",
+      "body": "SentinelPatch has automatically resolved vulnerabilities in files: \n- `main.go`\n\nAll unit tests passed successfully before commit.",
+      "head": "security/auto-fix/tx-3f426366",
+      "base": "main"
+    }
   }
 ]
