@@ -1,0 +1,9 @@
+{
+  "rules": {
+    "no-secrets": "error",
+    "no-eval": "error",
+    "require-auth-middleware": "error",
+    "require-security-headers": "warn"
+  },
+  "minScore": 7.5
+}

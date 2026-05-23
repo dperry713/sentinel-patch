@@ -1,0 +1,28 @@
+[
+  {
+    "id": "tx-665b9748",
+    "timestamp": "2026-05-23T10:09:30.848Z",
+    "files": [
+      "server.js"
+    ],
+    "findingIds": [
+      "vuln-25c7e049"
+    ],
+    "type": "local",
+    "status": "rolled_back",
+    "backupDir": ".sentinel/backups/tx-665b9748"
+  },
+  {
+    "id": "tx-ee1255c4",
+    "timestamp": "2026-05-23T10:09:30.922Z",
+    "files": [
+      "server.js"
+    ],
+    "findingIds": [
+      "vuln-25c7e049"
+    ],
+    "type": "local",
+    "status": "rolled_back",
+    "backupDir": ".sentinel/backups/tx-ee1255c4"
+  }
+]
