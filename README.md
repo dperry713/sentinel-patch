@@ -50,23 +50,40 @@ flowchart TB
 
 ---
 
-## 🔌 Multi-Language Parsing & LanguageRegistry
+## 🔌 Parser Layer & LanguageRegistry
 
-We utilize `tree-sitter` to parse source code files into concrete syntax trees. The `LanguageRegistry` ([language-registry.js](file:///C:/Users/d/.gemini/antigravity/scratch/sentinel-patch/lib/core/language-registry.js)) coordinates extensions mapping:
+We utilize `tree-sitter` to parse source code files into concrete syntax trees. The `LanguageRegistry` ([language-registry.js](file:///C:/Users/d/.gemini/antigravity/scratch/sentinel-patch/lib/core/language-registry.js)) coordinates extensions mapping and delegates to the consolidated parser layer located in `lib/parsers/`:
 - **JavaScript & TypeScript** (`.js`, `.jsx`, `.ts`, `.tsx`): Uses `tree-sitter-javascript` (gracefully falls back to `acorn` if native bindings compile fails).
 - **Python** (`.py`): Uses `tree-sitter-python` (falls back to regex-based line scope parser).
 - **Go** (`.go`): Uses `tree-sitter-go` (falls back to regex-based line scope parser).
 
-### Taint Propagation Sinks Mapped
+---
+
+## 🌐 Multi-Language Support Status
+
+SentinelPatch features first-class E2E support for multiple languages, driven by a centralized **Rule Engine** ([rule-engine.js](file:///C:/Users/d/.gemini/antigravity/scratch/sentinel-patch/lib/core/rule-engine.js)) which decouples rules from parsing logic.
+
+### Supported Language Capabilities
+
+| Language | AST Scanner | Fallback Scanner | Rules Supported | Auto-Remediation Support |
+| :--- | :--- | :--- | :--- | :--- |
+| **JavaScript / TypeScript** | Native Tree-sitter | Acorn AST | SQL Injection, RCE (eval/exec), Path Traversal, XSS (DOM + Response) | SQL parameterization & escaping, textContent conversion, path.basename wrapping, escapeHtml helper injection |
+| **Python** | Native Tree-sitter | Regex AST Mapper | SQL Injection, RCE (eval/exec), Path Traversal, SSTI/XSS | SQL parameterization (tuple-based execution), ast.literal_eval conversion, os.path.basename wrapping, html.escape wrapping |
+| **Go** | Native Tree-sitter | Regex AST Mapper | SQL Injection, RCE (exec), Path Traversal | Scanned & scored; manual review recommended. |
+
+---
+
+### Taint Propagation Sinks Mapped in Rule Engine
 
 - **JavaScript / Node.js**:
-  - Sinks: `eval()`, `child_process.exec()`, `db.query()`, `innerHTML` assignments.
+  - Sources: `req.query`, `req.body`, `req.params`, `process.argv`
+  - Sinks: `eval()`, `child_process.exec()`, `db.query()`, `res.send()`, `res.write()`, `document.write()`
 - **Python / Flask**:
-  - Sources: `request.args.get()`, `request.form`, `sys.argv`.
-  - Sinks: `eval()`, `exec()`, `os.system()`, `subprocess.Popen()`, `open()`, `cursor.execute()`.
+  - Sources: `request.args`, `request.form`, `sys.argv`
+  - Sinks: `eval()`, `exec()`, `os.system()`, `subprocess.Popen()`, `open()`, `cursor.execute()`, `render_template_string()`
 - **Go / net/http**:
-  - Sources: `URL.Query().Get()`, `FormValue()`, `os.Args`.
-  - Sinks: `db.Query()`, `db.QueryRow()`, `exec.Command()`, `os.Open()`.
+  - Sources: `URL.Query()`, `FormValue()`, `os.Args`
+  - Sinks: `db.Query()`, `db.QueryRow()`, `exec.Command()`, `os.Open()`
 
 ---
 
