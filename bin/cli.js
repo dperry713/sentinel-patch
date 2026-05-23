@@ -5,7 +5,7 @@ const fs = require('fs');
 const { execSync } = require('child_process');
 const { scanProject } = require('../lib/scanner');
 const { evaluatePolicy } = require('../lib/remediate/policy-engine');
-const { applySemanticPatch } = require('../lib/remediate/rewriter');
+const { applySemanticPatch } = require('../lib/rewriters/rewriter');
 const { verifyPatch } = require('../lib/remediate/verification-pipeline');
 const GitManager = require('../lib/safety/git-manager');
 

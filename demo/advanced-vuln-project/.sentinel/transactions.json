@@ -1,0 +1,50 @@
+[
+  {
+    "id": "tx-62150005",
+    "timestamp": "2026-05-23T11:06:52.872Z",
+    "files": [
+      "app.py"
+    ],
+    "findingIds": [
+      "python-a1683e2c"
+    ],
+    "type": "git",
+    "status": "rolled_back",
+    "branch": "security/auto-fix/tx-62150005",
+    "parentBranch": "master"
+  },
+  {
+    "id": "tx-f00017ae",
+    "timestamp": "2026-05-23T11:09:49.573Z",
+    "files": [
+      "app.py"
+    ],
+    "findingIds": [
+      "python-a1683e2c"
+    ],
+    "type": "git",
+    "status": "committed",
+    "branch": "security/auto-fix/tx-f00017ae",
+    "parentBranch": "master",
+    "prPayload": {
+      "title": "[Security Patch] Auto remediation for sql-injection",
+      "body": "SentinelPatch has automatically resolved vulnerabilities in files: \n- `app.py`\n\nAll unit tests passed successfully before commit.",
+      "head": "security/auto-fix/tx-f00017ae",
+      "base": "master"
+    }
+  },
+  {
+    "id": "tx-4443230c",
+    "timestamp": "2026-05-23T11:10:27.297Z",
+    "files": [
+      "main.go"
+    ],
+    "findingIds": [
+      "go-926b033c"
+    ],
+    "type": "git",
+    "status": "rolled_back",
+    "branch": "security/auto-fix/tx-4443230c",
+    "parentBranch": "master"
+  }
+]
