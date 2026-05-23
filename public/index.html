@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SentinelPatch | Security Remediation Control Plane</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="shield-logo">🛡️</div>
+        <h2>SENTINEL<span>PATCH</span></h2>
+      </div>
+      <nav class="nav-menu">
+        <a href="#" class="nav-item active" data-tab="dashboard">
+          <span class="icon">📊</span> Dashboard
+        </a>
+        <a href="#" class="nav-item" data-tab="map">
+          <span class="icon">🕸️</span> Attack Surface Map
+        </a>
+        <a href="#" class="nav-item" data-tab="policy">
+          <span class="icon">📜</span> Policy & Auditing
+        </a>
+        <a href="#" class="nav-item" data-tab="telemetry">
+          <span class="icon">📡</span> Live Telemetry
+          <span class="pulse-indicator"></span>
+        </a>
+        <a href="#" class="nav-item" data-tab="safety">
+          <span class="icon">🔒</span> Safety & Rollbacks
+        </a>
+      </nav>
+      <div class="project-info">
+        <div class="section-title">ACTIVE TARGET</div>
+        <div class="target-path" id="active-target-path">Loading project...</div>
+        <button id="btn-scan" class="glow-btn">SCAN PROJECT</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="header-title">
+          <h1 id="tab-title">Security Control Plane</h1>
+          <p id="tab-subtitle">Vulnerability audit and self-healing engine logs</p>
+        </div>
+        <div class="security-badge" id="header-score-badge">
+          <span>Score:</span> <strong id="header-score-value">--</strong>
+        </div>
+      </header>
+
+      <!-- TAB 1: Dashboard Panel -->
+      <section id="tab-dashboard" class="tab-pane active">
+        <div class="metrics-grid">
+          <div class="metric-card glass">
+            <h3>Overall Security Score</h3>
+            <div class="gauge-container">
+              <div class="score-circle">
+                <span id="score-text">N/A</span>
+              </div>
+            </div>
+            <p class="metric-desc" id="score-desc">Run a scan to assess security health</p>
+          </div>
+          <div class="metric-card glass">
+            <h3>Vulnerability Breakdown</h3>
+            <div class="vuln-breakdown">
+              <div class="breakdown-row crit">
+                <span>Critical</span> <strong id="count-critical">0</strong>
+              </div>
+              <div class="breakdown-row high">
+                <span>High</span> <strong id="count-high">0</strong>
+              </div>
+              <div class="breakdown-row med">
+                <span>Medium</span> <strong id="count-medium">0</strong>
+              </div>
+              <div class="breakdown-row low">
+                <span>Low</span> <strong id="count-low">0</strong>
+              </div>
+            </div>
+          </div>
+          <div class="metric-card glass">
+            <h3>Policy Compliance</h3>
+            <div class="policy-status">
+              <div class="status-indicator" id="policy-indicator">PENDING</div>
+              <p class="metric-desc" id="policy-desc">Scan target to verify compliance rules</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h2>Detected Vulnerabilities & Risk Taint</h2>
+        </div>
+        
+        <div class="findings-list glass" id="findings-container">
+          <div class="empty-state">
+            <span class="icon">🔍</span>
+            <p>No active scan data. Click "SCAN PROJECT" on the sidebar to analyze files.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Attack Surface Map -->
+      <section id="tab-map" class="tab-pane">
+        <div class="map-container glass">
+          <div class="map-controls">
+            <button id="btn-map-fit" class="btn-secondary">Center Map</button>
+            <div class="legend">
+              <span class="legend-item"><span class="dot route"></span>Route</span>
+              <span class="legend-item"><span class="dot file"></span>File</span>
+              <span class="legend-item"><span class="dot vuln"></span>Vulnerability</span>
+              <span class="legend-item"><span class="dot sink"></span>Sink</span>
+            </div>
+          </div>
+          <canvas id="canvas-surface-map" width="800" height="500"></canvas>
+          <div class="node-inspector glass" id="map-inspector">
+            <h4>Attack Path Inspector</h4>
+            <p class="empty-text">Click a node on the map to inspect its data flow path.</p>
+            <div class="inspector-details hidden" id="inspector-details">
+              <h5 id="ins-label">Node details</h5>
+              <div class="badge" id="ins-type">ROUTE</div>
+              <p id="ins-desc">Details of the path...</p>
+              <div id="ins-extra"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Policy Compliance -->
+      <section id="tab-policy" class="tab-pane">
+        <div class="policy-grid">
+          <div class="policy-details glass">
+            <h2>Organization Policy Auditing</h2>
+            <p class="desc-text">We validate rules defined in <code>.sentinel-policy.json</code> to enforce security checks before deploys.</p>
+            <div class="policy-checklist" id="policy-checklist"></div>
+          </div>
+          <div class="endpoints-table-card glass">
+            <h2>App Endpoint Index & Security State</h2>
+            <table class="endpoints-table">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Route Endpoint</th>
+                  <th>Source File</th>
+                  <th>Auth Protection</th>
+                </tr>
+              </thead>
+              <tbody id="endpoints-body">
+                <tr>
+                  <td colspan="4" class="empty-table-text">No active endpoint audit data. Run scan to populate list.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: Live Telemetry -->
+      <section id="tab-telemetry" class="tab-pane">
+        <div class="telemetry-layout">
+          <div class="telemetry-main glass">
+            <div class="telemetry-header">
+              <h2>WAF & Runtime Attack Vector Stream</h2>
+              <div class="live-pulse"><span class="pulse"></span> LIVE LOGS</div>
+            </div>
+            <div class="telemetry-logs" id="telemetry-logs-stream">
+              <div class="log-entry system">
+                <span class="time">[00:00:00]</span> [SYSTEM] Establishing secure connection to WAF agents...
+              </div>
+            </div>
+          </div>
+          <div class="telemetry-stats glass">
+            <h3>Active Exploit Prevention</h3>
+            <div class="telemetry-gauge">
+              <span id="blocked-count">0</span>
+              <p>Attacks Blocked Today</p>
+            </div>
+            <div class="alert-feed">
+              <h4>System Alerts</h4>
+              <div class="alert-item safe">
+                <strong>WAF OK</strong>: All protection parameters nominal.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: Safety & Rollbacks -->
+      <section id="tab-safety" class="tab-pane">
+        <div class="safety-dashboard glass">
+          <h2>Transactional Recovery Manager</h2>
+          <p class="desc-text">SentinelPatch enforces **Transactional Safety**. Before writing patches, backups are made. You can roll back any commit or transaction set in one click.</p>
+          <div class="transactions-list-container">
+            <table class="transactions-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Timestamp</th>
+                  <th>Modified Files</th>
+                  <th>Method</th>
+                  <th>Recovery State</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="transactions-body">
+                <tr>
+                  <td colspan="6" class="empty-table-text">No transactions recorded yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- REMEDIATION DIFF MODAL -->
+  <div class="modal hidden" id="remediate-modal">
+    <div class="modal-content glass">
+      <header class="modal-header">
+        <h3 id="modal-finding-title">Remediate Vulnerability</h3>
+        <button class="close-btn" id="btn-close-modal">&times;</button>
+      </header>
+      <div class="modal-body">
+        <div class="finding-summary-block">
+          <span class="vuln-badge" id="modal-finding-severity">CRITICAL</span>
+          <strong id="modal-finding-rule">sql-injection</strong>
+          <p id="modal-finding-message">Vulnerability description here...</p>
+        </div>
+
+        <div class="patch-selector-block">
+          <h4>1. Select Remediation Strategy</h4>
+          <div class="candidates-grid" id="candidates-container"></div>
+        </div>
+
+        <div class="diff-viewer-block">
+          <h4>2. Structural AST Code Diff Preview</h4>
+          <div class="diff-container" id="code-diff-container"></div>
+        </div>
+
+        <div class="verification-progress-block hidden" id="verification-progress">
+          <h4>3. Verified Patch Execution Pipeline</h4>
+          <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="pipeline-progress-bar"></div>
+          </div>
+          <div class="pipeline-logs" id="pipeline-logs-terminal">
+            Running unit test suite verification...
+          </div>
+        </div>
+      </div>
+      <footer class="modal-footer">
+        <button class="btn-secondary" id="btn-modal-cancel">Cancel</button>
+        <button class="glow-btn" id="btn-modal-apply">Apply Verified Patch</button>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
