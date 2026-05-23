@@ -24,5 +24,131 @@
     "type": "local",
     "status": "rolled_back",
     "backupDir": ".sentinel/backups/tx-ee1255c4"
+  },
+  {
+    "id": "tx-314fbe07",
+    "timestamp": "2026-05-23T10:19:49.407Z",
+    "files": [
+      "server.js"
+    ],
+    "findingIds": [
+      "vuln-04676123"
+    ],
+    "type": "git",
+    "status": "pending",
+    "branch": "security/auto-fix/tx-314fbe07",
+    "parentBranch": "master"
+  },
+  {
+    "id": "tx-f3caefa2",
+    "timestamp": "2026-05-23T10:19:51.205Z",
+    "files": [
+      "server.js"
+    ],
+    "findingIds": [
+      "vuln-20b5975a"
+    ],
+    "type": "git",
+    "status": "pending",
+    "branch": "security/auto-fix/tx-f3caefa2",
+    "parentBranch": "master"
+  },
+  {
+    "id": "tx-f0c4dfdf",
+    "timestamp": "2026-05-23T10:19:52.456Z",
+    "files": [
+      "server.js"
+    ],
+    "findingIds": [
+      "vuln-3ddb5285"
+    ],
+    "type": "git",
+    "status": "pending",
+    "branch": "security/auto-fix/tx-f0c4dfdf",
+    "parentBranch": "master"
+  },
+  {
+    "id": "tx-b6bac7d0",
+    "timestamp": "2026-05-23T10:19:53.666Z",
+    "files": [
+      "server.js"
+    ],
+    "findingIds": [
+      "secret-3c800482"
+    ],
+    "type": "git",
+    "status": "pending",
+    "branch": "security/auto-fix/tx-b6bac7d0",
+    "parentBranch": "master"
+  },
+  {
+    "id": "tx-37faa827",
+    "timestamp": "2026-05-23T10:19:54.035Z",
+    "files": [
+      "server.js"
+    ],
+    "findingIds": [
+      "secret-1818ccc0"
+    ],
+    "type": "git",
+    "status": "pending",
+    "branch": "security/auto-fix/tx-37faa827",
+    "parentBranch": "security/auto-fix/tx-b6bac7d0"
+  },
+  {
+    "id": "tx-380ea46a",
+    "timestamp": "2026-05-23T10:19:54.406Z",
+    "files": [
+      "package.json"
+    ],
+    "findingIds": [
+      "sca-express"
+    ],
+    "type": "git",
+    "status": "pending",
+    "branch": "security/auto-fix/tx-380ea46a",
+    "parentBranch": "security/auto-fix/tx-37faa827"
+  },
+  {
+    "id": "tx-c825e346",
+    "timestamp": "2026-05-23T10:19:54.766Z",
+    "files": [
+      "package.json"
+    ],
+    "findingIds": [
+      "sca-lodash"
+    ],
+    "type": "git",
+    "status": "pending",
+    "branch": "security/auto-fix/tx-c825e346",
+    "parentBranch": "security/auto-fix/tx-380ea46a"
+  },
+  {
+    "id": "tx-bca0effb",
+    "timestamp": "2026-05-23T10:20:38.490Z",
+    "files": [
+      "server.js"
+    ],
+    "findingIds": [
+      "vuln-b7685432"
+    ],
+    "type": "git",
+    "status": "rolled_back",
+    "branch": "security/auto-fix/tx-bca0effb",
+    "parentBranch": "master"
+  },
+  {
+    "id": "tx-1a5e819b",
+    "timestamp": "2026-05-23T10:20:39.104Z",
+    "files": [
+      "server.js"
+    ],
+    "findingIds": [
+      "vuln-b7685432"
+    ],
+    "type": "git",
+    "status": "rolled_back",
+    "branch": "security/auto-fix/tx-1a5e819b",
+    "parentBranch": "master"
   }
 ]
