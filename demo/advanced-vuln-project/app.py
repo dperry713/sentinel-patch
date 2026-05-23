@@ -1,4 +1,4 @@
-from flask import Flask, request
+from flask import Flask, request, render_template_string
 import sqlite3
 import sys
 
@@ -37,6 +37,13 @@ def py_download():
         content = f.read()
         
     return {"file": content}
+
+@app.route('/api/py/xss')
+def py_xss():
+    xss_input = request.args.get('xss') # SOURCE
+    
+    # Vulnerability: Flask template string XSS/SSTI (SINK)
+    return render_template_string("Hello %s" % xss_input)
 
 if __name__ == '__main__':
     app.run(port=3002)
