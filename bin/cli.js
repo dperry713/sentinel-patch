@@ -24,7 +24,24 @@ if (policyIdx !== -1 && args[policyIdx + 1]) {
   flags.policyPath = path.resolve(process.cwd(), args[policyIdx + 1]);
 }
 
-const targetPath = args.find(a => !a.startsWith('-') && a !== command) || process.cwd();
+let targetPath = process.cwd();
+let findingId = null;
+
+const positionalArgs = args.filter(a => !a.startsWith('-') && a !== command);
+if (command === 'patch' || command === 'rollback') {
+  if (positionalArgs.length === 1) {
+    findingId = positionalArgs[0];
+    targetPath = process.cwd();
+  } else if (positionalArgs.length >= 2) {
+    targetPath = positionalArgs[0];
+    findingId = positionalArgs[1];
+  }
+} else {
+  if (positionalArgs.length >= 1) {
+    targetPath = positionalArgs[0];
+  }
+}
+
 const resolvedPath = path.resolve(targetPath);
 
 if (!command || command === 'help' || command === '--help') {
@@ -175,7 +192,6 @@ async function runPolicyCheck() {
 }
 
 async function runPatch() {
-  const findingId = args[1];
   if (!findingId) {
     console.error('Error: Please provide a valid Finding ID.');
     process.exit(1);
@@ -219,7 +235,7 @@ async function runPatch() {
 }
 
 async function runRollback() {
-  const txId = args[1];
+  const txId = findingId;
   if (!txId) {
     console.error('Error: Please specify the Transaction ID to rollback.');
     process.exit(1);
